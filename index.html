@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="su">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ASAT Basa Sunda Kelas 2 SD</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(180deg,#c7f0c4,#fff7d6);
+padding:20px;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+background:white;
+border-radius:30px;
+padding:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.header{
+text-align:center;
+}
+
+.header h1{
+font-size:40px;
+margin:0;
+color:#2e7d32;
+}
+
+.header h2{
+margin:5px;
+color:#f57c00;
+}
+
+.progress{
+height:15px;
+background:#eee;
+border-radius:20px;
+overflow:hidden;
+margin:20px 0;
+}
+
+.fill{
+height:100%;
+width:0%;
+background:#4caf50;
+transition:.4s;
+}
+
+.info{
+display:flex;
+justify-content:space-between;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.question{
+font-size:24px;
+font-weight:bold;
+margin-bottom:20px;
+color:#333;
+}
+
+.icon{
+font-size:70px;
+text-align:center;
+margin-bottom:15px;
+}
+
+.option{
+display:block;
+width:100%;
+padding:15px;
+margin:10px 0;
+border:none;
+border-radius:20px;
+background:#f5f5f5;
+font-size:18px;
+cursor:pointer;
+text-align:left;
+}
+
+.option:hover{
+background:#dcedc8;
+}
+
+.result{
+display:none;
+text-align:center;
+}
+
+.score{
+font-size:70px;
+font-weight:bold;
+color:#2e7d32;
+}
+
+.btn{
+padding:15px 25px;
+border:none;
+border-radius:20px;
+background:#4caf50;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="quiz">
+
+<div class="header">
+<h1>📚 ASAT</h1>
+<h2>BASA SUNDA KELAS 2 SD</h2>
+<p>25 Soal Pilihan Ganda</p>
+</div>
+
+<div class="progress">
+<div id="fill" class="fill"></div>
+</div>
+
+<div class="info">
+<span id="nomor"></span>
+<span>🎯 ASAT 2025-2026</span>
+</div>
+
+<div id="icon" class="icon"></div>
+
+<div id="soal" class="question"></div>
+
+<div id="opsi"></div>
+
+</div>
+
+<div id="hasil" class="result">
+
+<h2>🎉 Wilujeng!</h2>
+
+<div id="nilai" class="score">100</div>
+
+<p id="pesan"></p>
+
+<button class="btn" onclick="location.reload()">
+🔄 Ulangi Kuis
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const soal = [
+
+{
+icon:"🚸",
+q:"Lamun rék meuntas jalan kudu ngaliwatan ....",
+o:["Selokan","Zebra cross","Taman"],
+a:1
+},
+
+{
+icon:"👄",
+q:"Kecap nu ngandung sora 'eu' nyaéta ....",
+o:["Kuda","Beurit","Meja"],
+a:1
+},
+
+{
+icon:"🎲",
+q:"Cingciripit téh kaasup ....",
+o:["Kaulinan tradisional","Kaulinan komputer","Kaulinan modéren"],
+a:0
+},
+
+{
+icon:"👧👧",
+q:"Kecap sipat jamak tina geulis nyaéta ....",
+o:["Geulisan","Geulis-geulis","Geulis pisan"],
+a:1
+},
+
+{
+icon:"🥗",
+q:"Supaya teu nyeri patuangan urang kudu ....",
+o:["Dahar sembarangan","Dahar kadaharan séhat","Loba jajan"],
+a:1
+},
+
+{
+icon:"📜",
+q:"Bagian nu ngandung maksud dina sisindiran nyaéta ....",
+o:["Eusi","Cangkang","Judul"],
+a:0
+},
+
+{
+icon:"🌱",
+q:"Tutuwuhan kudu dirawat ku cara ....",
+o:["Dipiceun","Disiram","Dibakar"],
+a:1
+},
+
+{
+icon:"🐔",
+q:"Anak hayam disebut ....",
+o:["Pedet","Cikur","Cempe"],
+a:1
+},
+
+{
+icon:"🏡",
+q:"Mangpaat hirup beresih nyaéta ....",
+o:["Sehat","Capé","Sedih"],
+a:0
+},
+
+{
+icon:"🤝",
+q:"Conto kerjasama di lingkungan nyaéta ....",
+o:["Gotong royong","Males","Nyorangan"],
+a:0
+},
+
+{
+icon:"🧹",
+q:"Pakakas pikeun nyapu lantai nyaéta ....",
+o:["Sapu","Piring","Ember"],
+a:0
+},
+
+{
+icon:"📖",
+q:"Sajak biasana ngandung ....",
+o:["Pesen atawa perasaan","Rumus","Hitungan"],
+a:0
+},
+
+{
+icon:"📝",
+q:"Ngalengkepan kalimah disebut ....",
+o:["Ngarobah kecap","Nambahan kecap nu kurang","Ngahapus kecap"],
+a:1
+},
+
+{
+icon:"🎋",
+q:"Alat musik Sunda nyaéta ....",
+o:["Gitar listrik","Angklung","Drum"],
+a:1
+},
+
+{
+icon:"🥁",
+q:"Kendang kaasup alat musik ....",
+o:["Tradisional Sunda","Modern","Elektronik"],
+a:0
+},
+
+{
+icon:"🎶",
+q:"Suling dipaénkeun ku cara ....",
+o:["Dipukul","Ditiup","Digesek"],
+a:1
+},
+
+{
+icon:"🚦",
+q:"Lampu lalu lintas warna beureum hartina ....",
+o:["Jalan","Eureun","Lumpat"],
+a:1
+},
+
+{
+icon:"🐐",
+q:"Anak embe disebut ....",
+o:["Cempe","Pedet","Cikur"],
+a:0
+},
+
+{
+icon:"🌳",
+q:"Tutuwuhan méré urang ....",
+o:["Oksigén","Runtah","Leutak"],
+a:0
+},
+
+{
+icon:"🧽",
+q:"Pakakas pikeun ngepel nyaéta ....",
+o:["Kain pel","Buku","Panci"],
+a:0
+},
+
+{
+icon:"😊",
+q:"Hirup beresih ngajadikeun awak ....",
+o:["Sakit","Séhat","Lemes"],
+a:1
+},
+
+{
+icon:"👨‍👩‍👧",
+q:"Kerja babarengan disebut ....",
+o:["Gotong royong","Bobo","Ulin"],
+a:0
+},
+
+{
+icon:"📚",
+q:"Urang kudu rajin ....",
+o:["Diajar","Males","Ngaganggu"],
+a:0
+},
+
+{
+icon:"🌞",
+q:"Mentas jalan kudu ningali ....",
+o:["Ka katuhu jeung ka kénca","Ka luhur","Ka handap"],
+a:0
+},
+
+{
+icon:"🎵",
+q:"Kacapi kaasup alat musik ....",
+o:["Sunda","Rock","Jazz"],
+a:0
+}
+
+];
+
+soal.sort(()=>Math.random()-0.5);
+
+let no=0;
+let skor=0;
+
+function tampil(){
+
+document.getElementById("nomor").innerHTML=
+"Soal "+(no+1)+" / "+soal.length;
+
+document.getElementById("icon").innerHTML=
+soal[no].icon;
+
+document.getElementById("soal").innerHTML=
+soal[no].q;
+
+document.getElementById("fill").style.width=
+(no/soal.length*100)+"%";
+
+let html="";
+
+soal[no].o.forEach((pil,i)=>{
+
+html+=`
+<button class="option"
+onclick="jawab(${i})">
+${String.fromCharCode(65+i)}. ${pil}
+</button>
+`;
+
+});
+
+document.getElementById("opsi").innerHTML=html;
+
+}
+
+function jawab(i){
+
+if(i===soal[no].a){
+skor++;
+}
+
+no++;
+
+if(no<soal.length){
+tampil();
+}else{
+selesai();
+}
+
+}
+
+function selesai(){
+
+document.getElementById("quiz").style.display="none";
+document.getElementById("hasil").style.display="block";
+
+let nilai=Math.round((skor/soal.length)*100);
+
+document.getElementById("nilai").innerHTML=nilai;
+
+let pesan="";
+
+if(nilai>=80){
+pesan="🏆 Hebat! Anjeun pinter Basa Sunda.";
+}
+else if(nilai>=60){
+pesan="📚 Alus! Terus diajar.";
+}
+else{
+pesan="💪 Ulah nyerah, tetep sumanget diajar.";
+}
+
+document.getElementById("pesan").innerHTML=pesan;
+
+}
+
+tampil();
+
+</script>
+
+</body>
+</html>
